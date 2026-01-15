@@ -1,0 +1,3 @@
+[submodule "kitdoc-origin"]
+	path = kitdoc-origin
+	url = git@github.com:dnd-kit/docs.git

@@ -2,34 +2,24 @@ import {themes as prismThemes} from 'prism-react-renderer';
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 
-// This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
-
 const config: Config = {
-  title: 'My Site',
-  tagline: 'Dinosaurs are cool',
+  title: '@dnd-kit – Documentation',
+  tagline: 'A lightweight, modular, performant, accessible and extensible drag & drop toolkit for React.',
   favicon: 'img/favicon.ico',
 
-  // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
   future: {
-    v4: true, // Improve compatibility with the upcoming Docusaurus v4
+    v4: true,
   },
 
-  // Set the production url of your site here
-  url: 'https://your-docusaurus-site.example.com',
-  // Set the /<baseUrl>/ pathname under which your site is served
-  // For GitHub pages deployment, it is often '/<projectName>/'
+  url: 'https://docs.dndkit.com',
   baseUrl: '/',
 
-  // GitHub pages deployment config.
-  // If you aren't using GitHub pages, you don't need these.
-  organizationName: 'facebook', // Usually your GitHub org/user name.
-  projectName: 'docusaurus', // Usually your repo name.
+  organizationName: 'clauderic',
+  projectName: 'dnd-kit',
 
   onBrokenLinks: 'throw',
+  onBrokenMarkdownLinks: 'warn',
 
-  // Even if you don't use internationalization, you can use this field to set
-  // useful metadata like html lang. For example, if your site is Chinese, you
-  // may want to replace "en" with "zh-Hans".
   i18n: {
     defaultLocale: 'en',
     locales: ['en'],
@@ -41,26 +31,14 @@ const config: Config = {
       {
         docs: {
           sidebarPath: './sidebars.ts',
-          // Please change this to your repo.
-          // Remove this to remove the "edit this page" links.
-          editUrl:
-            'https://github.com/facebook/docusaurus/tree/main/packages/create-docusaurus/templates/shared/',
-        },
-        blog: {
-          showReadingTime: true,
-          feedOptions: {
-            type: ['rss', 'atom'],
-            xslt: true,
+          editUrl: ({versionDocsDirPath, docPath}) => {
+            return `https://github.com/clauderic/dnd-kit/edit/main/docs/${docPath}`;
           },
-          // Please change this to your repo.
-          // Remove this to remove the "edit this page" links.
-          editUrl:
-            'https://github.com/facebook/docusaurus/tree/main/packages/create-docusaurus/templates/shared/',
-          // Useful options to enforce blogging best practices
-          onInlineTags: 'warn',
-          onInlineAuthors: 'warn',
-          onUntruncatedBlogPosts: 'warn',
+          breadcrumbs: true,
+          showLastUpdateAuthor: false,
+          showLastUpdateTime: false,
         },
+        blog: false,
         theme: {
           customCss: './src/css/custom.css',
         },
@@ -69,41 +47,83 @@ const config: Config = {
   ],
 
   themeConfig: {
-    // Replace with your project's social card
     image: 'img/docusaurus-social-card.jpg',
+
+    // 主題切換器 - 支援亮色/暗色/系統預設
     colorMode: {
+      defaultMode: 'light',
+      disableSwitch: false,
       respectPrefersColorScheme: true,
     },
+
+    // 搜索配置 (Algolia DocSearch 或 Local Search)
+    algolia: {
+      appId: 'YOUR_APP_ID',
+      apiKey: 'YOUR_API_KEY',
+      indexName: 'dndkit',
+      contextualSearch: true,
+      searchParameters: {},
+      searchPagePath: 'search',
+    },
+
+    announcementBar: {
+      id: 'announcement',
+      content: '⭐️ If you like @dnd-kit, give it a star on GitHub!',
+      backgroundColor: '#fafbfc',
+      textColor: '#091E42',
+      isCloseable: true,
+    },
+
     navbar: {
-      title: 'My Site',
+      title: '@dnd-kit',
       logo: {
-        alt: 'My Site Logo',
+        alt: 'dnd-kit Logo',
         src: 'img/logo.svg',
       },
       items: [
+        // 外部連結 - Examples
         {
-          type: 'docSidebar',
-          sidebarId: 'tutorialSidebar',
+          href: 'https://examples.dndkit.com',
+          label: 'Examples',
           position: 'left',
-          label: 'Tutorial',
         },
-        {to: '/blog', label: 'Blog', position: 'left'},
+        // 外部連結 - Experimental
         {
-          href: 'https://github.com/facebook/docusaurus',
+          href: 'https://next.dndkit.com',
+          label: 'Experimental',
+          position: 'left',
+        },
+        // 外部連結 - Community
+        {
+          href: 'https://dnd-kit.slack.com/',
+          label: 'Community',
+          position: 'left',
+        },
+        // 外部連結 - GitHub
+        {
+          href: 'https://github.com/clauderic/dnd-kit',
           label: 'GitHub',
           position: 'right',
+          className: 'header-github-link',
+          'aria-label': 'GitHub repository',
         },
       ],
+      hideOnScroll: false,
     },
+
     footer: {
       style: 'dark',
       links: [
         {
-          title: 'Docs',
+          title: 'Resources',
           items: [
             {
-              label: 'Tutorial',
-              to: '/docs/intro',
+              label: 'Examples',
+              href: 'https://examples.dndkit.com',
+            },
+            {
+              label: 'GitHub',
+              href: 'https://github.com/clauderic/dnd-kit',
             },
           ],
         },
@@ -111,16 +131,12 @@ const config: Config = {
           title: 'Community',
           items: [
             {
+              label: 'Slack',
+              href: 'https://dnd-kit.slack.com/',
+            },
+            {
               label: 'Stack Overflow',
-              href: 'https://stackoverflow.com/questions/tagged/docusaurus',
-            },
-            {
-              label: 'Discord',
-              href: 'https://discordapp.com/invite/docusaurus',
-            },
-            {
-              label: 'X',
-              href: 'https://x.com/docusaurus',
+              href: 'https://stackoverflow.com/questions/tagged/dnd-kit',
             },
           ],
         },
@@ -128,21 +144,26 @@ const config: Config = {
           title: 'More',
           items: [
             {
-              label: 'Blog',
-              to: '/blog',
-            },
-            {
-              label: 'GitHub',
-              href: 'https://github.com/facebook/docusaurus',
+              label: 'Twitter',
+              href: 'https://twitter.com/clauderic',
             },
           ],
         },
       ],
-      copyright: `Copyright © ${new Date().getFullYear()} My Project, Inc. Built with Docusaurus.`,
+      copyright: `Copyright © ${new Date().getFullYear()} Clément Dnnd. Built with Docusaurus.`,
     },
+
+    // 程式碼高亮主題
     prism: {
       theme: prismThemes.github,
       darkTheme: prismThemes.dracula,
+      additionalLanguages: ['typescript', 'tsx', 'javascript', 'jsx'],
+    },
+
+    // 目錄配置
+    tableOfContents: {
+      minHeadingLevel: 2,
+      maxHeadingLevel: 3,
     },
   } satisfies Preset.ThemeConfig,
 };

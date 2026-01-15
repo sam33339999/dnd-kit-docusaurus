@@ -1,0 +1,10 @@
+{
+  "label": "Docusaurus Guide",
+  "position": 10,
+  "link": {
+    "type": "generated-index",
+    "title": "Docusaurus Documentation Guide",
+    "description": "Comprehensive guide for building documentation sites with Docusaurus 3.x",
+    "slug": "/docusaurus-guide"
+  }
+}
